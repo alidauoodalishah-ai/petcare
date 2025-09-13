@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare Services & Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-pink: #FF69B4;
+            --dark-pink: #e04a9d;
+            --light-pink: #FFE5EE;
+            --dark-blue: #001f3f;
+            --dark-gray: #333;
+            --medium-gray: #666;
+            --light-gray: #f8f8f8;
+            --white: #fff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* General Utilities */
+        .text-center { text-align: center; }
+        .py-4 { padding-top: 2rem; padding-bottom: 2rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .btn {
+            background-color: var(--primary-pink);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+            display: inline-block;
+        }
+        .btn:hover {
+            background-color: var(--dark-pink);
+        }
+
+        /* --- Header Section --- */
+        header {
+            background-color: var(--primary-pink);
+            padding: 10px 0;
+            color: var(--white);
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        nav ul li {
+            margin-left: 20px;
+        }
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .header-btn {
+            background-color: var(--white);
+            color: var(--primary-pink);
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .header-btn:hover {
+            background-color: #eee;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            background-color: var(--light-pink);
+            position: relative;
+            padding: 80px 0;
+            overflow: hidden;
+        }
+        .hero-wave-bg {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%23FFFFFF" fill-opacity="1" d="M0,160L48,160C96,160,192,160,288,144C384,128,480,96,576,90.7C672,85,768,107,864,128C960,149,1056,171,1152,165.3C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat center bottom;
+            background-size: cover;
+            z-index: 1;
+        }
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+        .hero-text {
+            flex: 1;
+            padding-right: 40px;
+        }
+        .hero-text h1 {
+            font-size: 3em;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero-text p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            color: var(--medium-gray);
+        }
+        .hero-image {
+            flex: 1;
+            text-align: right;
+        }
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* --- Sponsored in Section --- */
+        .section-title {
+            font-size: 2.2em;
+            color: var(--dark-gray);
+            margin-bottom: 40px;
+            position: relative;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .card {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card img {
+            max-width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+        .card-content {
+            padding: 20px;
+        }
+        .card-content h3 {
+            margin-top: 0;
+            color: var(--primary-pink);
+        }
+        .card-content p {
+            color: var(--medium-gray);
+            font-size: 0.9em;
+        }
+
+        /* --- Latest Products Section --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .product-item {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 15px;
+        }
+        .product-item img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            margin-bottom: 10px;
+        }
+        .product-item h4 {
+            margin: 10px 0;
+            font-size: 1.1em;
+            color: var(--dark-gray);
+        }
+        .product-item .price {
+            color: var(--primary-pink);
+            font-weight: 700;
+            font-size: 1.2em;
+        }
+
+        /* --- Why Choose Us Section --- */
+        .info-section {
+            background-color: var(--light-gray);
+            padding: 60px 0;
+            margin-bottom: 40px;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .info-block {
+            padding: 25px;
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .info-block h3 {
+            color: var(--primary-pink);
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+        .info-block p {
+            color: var(--medium-gray);
+            font-size: 0.95em;
+        }
+
+        /* --- Video Gallery --- */
+        .video-gallery {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+        .video-item {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid var(--primary-pink);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            position: relative;
+        }
+        .video-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .video-item:hover img {
+            transform: scale(1.1);
+        }
+        .video-item::after {
+            content: '▶';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2em;
+            color: var(--white);
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+            pointer-events: none;
+        }
+
+        /* --- Pricing Section --- */
+        .pricing-section {
+            background-color: var(--light-pink);
+            padding: 80px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-wave-bg {
+            position: absolute;
+            top: -50px;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg"><path fill="%23FFFFFF" fill-opacity="1" d="M0,192L48,176C96,160,192,128,288,106.7C384,85,480,75,576,90.7C672,107,768,149,864,160C960,171,1056,149,1152,144C1248,139,1344,149,1392,154.7L1440,160L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z"></path></svg>') no-repeat center top;
+            background-size: cover;
+            z-index: 1;
+        }
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        .pricing-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+        }
+        .pricing-card.featured {
+            background-color: var(--primary-pink);
+            color: var(--white);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .pricing-card.featured h3, .pricing-card.featured .price, .pricing-card.featured .duration {
+            color: var(--white);
+        }
+        .pricing-card.featured .btn {
+            background-color: var(--white);
+            color: var(--primary-pink);
+        }
+        .pricing-card h3 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            color: var(--dark-gray);
+        }
+        .pricing-card .price {
+            font-size: 3em;
+            font-weight: 700;
+            color: var(--primary-pink);
+            margin-bottom: 5px;
+        }
+        .pricing-card .duration {
+            color: var(--medium-gray);
+            margin-bottom: 20px;
+            font-size: 0.9em;
+        }
+        .pricing-card ul {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+        .pricing-card ul li {
+            margin-bottom: 10px;
+            color: var(--medium-gray);
+        }
+        .pricing-card.featured ul li {
+             color: var(--white);
+        }
+
+        /* --- Testimonials / Team --- */
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .testimonial-card {
+            background-color: var(--light-gray);
+            border-radius: 8px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .testimonial-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 15px;
+            border: 3px solid var(--primary-pink);
+        }
+        .testimonial-card p {
+            font-style: italic;
+            color: var(--medium-gray);
+        }
+        .testimonial-card .author {
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-top: 10px;
+        }
+
+        /* --- Blog Section --- */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .blog-post {
+            background-color: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+        .blog-post:hover {
+            transform: translateY(-5px);
+        }
+        .blog-post img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+        }
+        .blog-content {
+            padding: 20px;
+        }
+        .blog-content h4 {
+            margin-top: 0;
+            font-size: 1.3em;
+            color: var(--dark-gray);
+        }
+        .blog-content p {
+            font-size: 0.9em;
+            color: var(--medium-gray);
+            margin-bottom: 15px;
+        }
+        .blog-content a {
+            color: var(--primary-pink);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 60px 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .footer-column h4 {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            color: var(--primary-pink);
+        }
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        .footer-column ul li a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer-column ul li a:hover {
+            color: var(--primary-pink);
+        }
+        .footer-column p {
+            font-size: 0.9em;
+            line-height: 1.8;
+            color: #ccc;
+        }
+        .social-icons a {
+            color: var(--white);
+            font-size: 1.5em;
+            margin-right: 15px;
+            transition: color 0.3s ease;
+        }
+        .social-icons a:hover {
+            color: var(--primary-pink);
+        }
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        .newsletter-form input[type="email"] {
+            padding: 10px;
+            border: none;
+            border-radius: 5px 0 0 5px;
+            width: 70%;
+        }
+        .newsletter-form button {
+            background-color: var(--primary-pink);
+            color: var(--white);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 0 5px 5px 0;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .newsletter-form button:hover {
+            background-color: var(--dark-pink);
+        }
+        .footer-bottom {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            font-size: 0.85em;
+            color: #ccc;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                flex-direction: column;
+                margin-top: 15px;
+            }
+            nav ul li {
+                margin: 5px 0;
+            }
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+            .hero-image {
+                text-align: center;
+            }
+            .card-grid, .product-grid, .info-grid, .pricing-grid, .testimonial-grid, .blog-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            .video-gallery {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">PurrfectPaws</a>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Products</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+            <a href="#" class="btn header-btn">Login / Register</a>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="hero-wave-bg"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1>Nurturing Your Pet's Health and Happiness</h1>
+                <p>We provide top-notch care, quality products, and a loving environment for your beloved companions.</p>
+                <a href="#" class="btn hero-btn">Explore Our Services</a>
+            </div>
+            <div class="hero-image">
+                <img src="./img/banner/dog.png" alt="Happy Pet">
+            </div>
+        </div>
+    </section>
+
+    <section class="py-4 text-center">
+        <div class="container">
+            <h2 class="section-title">Sponsored in Cities</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://via.placeholder.com/300x200/FF69B4/fff?text=Karachi" alt="City 1">
+                    <div class="card-content">
+                        <h3>Karachi Pet Care</h3>
+                        <p>Find the best pet services in Karachi.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/300x200/FF69B4/fff?text=Lahore" alt="City 2">
+                    <div class="card-content">
+                        <h3>Lahore Pet Services</h3>
+                        <p>Trusted pet solutions for Lahore residents.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/300x200/FF69B4/fff?text=Islamabad" alt="City 3">
+                    <div class="card-content">
+                        <h3>Islamabad Pet World</h3>
+                        <p>Premium pet products and care in Islamabad.</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <img src="https://via.placeholder.com/300x200/FF69B4/fff?text=Multan" alt="City 4">
+                    <div class="card-content">
+                        <h3>Multan Pet Zone</h3>
+                        <p>Everything your pet needs in Multan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-4 text-center">
+        <div class="container">
+            <h2 class="section-title">Latest Products</h2>
+            <div class="product-grid">
+                <div class="product-item">
+                    <img src="https://via.placeholder.com/200x180/FF69B4/fff?text=Product+1" alt="Product 1">
+                    <h4>Premium Dog Food</h4>
+                    <p class="price">$29.99</p>
+                </div>
+                <div class="product-item">
+                    <img src="https://via.placeholder.com/200x180/FF69B4/fff?text=Product+2" alt="Product 2">
+                    <h4>Cat Litter Box</h4>
+                    <p class="price">$15.50</p>
+                </div>
+                <div class="product-item">
+                    <img src="https://via.placeholder.com/200x180/FF69B4/fff?text=Product+3" alt="Product 3">
+                    <h4>Pet Grooming Kit</h4>
+                    <p class="price">$39.00</p>
+                </div>
+                <div class="product-item">
+                    <img src="https://via.placeholder.com/200x180/FF69B4/fff?text=Product+4" alt="Product 4">
+                    <h4>Interactive Toy</h4>
+                    <p class="price">$9.99</p>
+                </div>
+                <div class="product-item">
+                    <img src="https://via.placeholder.com/200x180/FF69B4/fff?text=Product+5" alt="Product 5">
+                    <h4>Comfortable Pet Bed</h4>
+                    <p class="price">$45.00</p>
+                </div>
+                <div class="product-item">
+                    <img src="https://via.placeholder.com/200x180/FF69B4/fff?text=Product+6" alt="Product 6">
+                    <h4>Flea & Tick Treatment</h4>
+                    <p class="price">$12.75</p>
+                </div>
+            </div>
+            <a href="#" class="btn">View All Products</a>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <div class="container info-grid">
+            <div class="info-block">
+                <h3>Expert Care</h3>
+                <p>Our team of certified professionals provides the best care for your pets, ensuring their health and happiness.</p>
+            </div>
+            <div class="info-block">
+                <h3>Quality Products</h3>
+                <p>We source only the highest quality pet foods, toys, and accessories to meet all your pet's needs.</p>
+            </div>
+            <div class="info-block">
+                <h3>Community Focus</h3>
+                <p>Join a vibrant community of pet lovers. Share experiences, get advice, and connect with others.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-4 text-center">
+        <div class="container">
+            <h2 class="section-title">Our Happy Pets</h2>
+            <div class="video-gallery">
+                <div class="video-item">
+                    <img src="https://via.placeholder.com/150x150/FF69B4/fff?text=Video+1" alt="Pet Video 1">
+                </div>
+                <div class="video-item">
+                    <img src="https://via.placeholder.com/150x150/FF69B4/fff?text=Video+2" alt="Pet Video 2">
+                </div>
+                <div class="video-item">
+                    <img src="https://via.placeholder.com/150x150/FF69B4/fff?text=Video+3" alt="Pet Video 3">
+                </div>
+                <div class="video-item">
+                    <img src="https://via.placeholder.com/150x150/FF69B4/fff?text=Video+4" alt="Pet Video 4">
+                </div>
+                <div class="video-item">
+                    <img src="https://via.placeholder.com/150x150/FF69B4/fff?text=Video+5" alt="Pet Video 5">
+                </div>
+            </div>
+            <p>Watch heartwarming moments of our furry friends enjoying our services!</p>
+        </div>
+    </section>
+
+    <section class="pricing-section">
+        <div class="pricing-wave-bg"></div>
+        <div class="container text-center">
+            <h2 class="section-title">Our Flexible Pricing Plans</h2>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>Basic Plan</h3>
+                    <p class="price">$19<span>/month</span></p>
+                    <p class="duration">Billed Annually</p>
+                    <ul>
+                        <li>Basic Grooming</li>
+                        <li>Standard Vet Check</li>
+                        <li>Online Support</li>
+                    </ul>
+                    <a href="#" class="btn">Choose Plan</a>
+                </div>
+                <div class="pricing-card featured">
+                    <h3>Premium Plan</h3>
+                    <p class="price">$39<span>/month</span></p>
+                    <p class="duration">Billed Annually</p>
+                    <ul>
+                        <li>Full Grooming & Spa</li>
+                        <li>Advanced Vet Care</li>
+                        <li>Priority Support</li>
+                        <li>Pet Sitting (2 days)</li>
+                    </ul>
+                    <a href="#" class="btn">Choose Plan</a>
+                </div>
+                <div class="pricing-card">
+                    <h3>Deluxe Plan</h3>
+                    <p class="price">$59<span>/month</span></p>
+                    <p class="duration">Billed Annually</p>
+                    <ul>
+                        <li>All Premium Features</li>
+                        <li>Specialized Training</li>
+                        <li>24/7 Vet Access</li>
+                        <li>Pet Sitting (5 days)</li>
+                    </ul>
+                    <a href="#" class="btn">Choose Plan</a>
+                </div>
+            </div>
+            <p class="mb-4">Need a custom plan? <a href="#" style="color: var(--primary-pink); text-decoration: none; font-weight: 600;">Contact Us</a></p>
+            <img src="https://via.placeholder.com/300x300/FF69B4/fff?text=Cute+Pet" alt="Cute Pet" style="margin-top: 30px; border-radius: 10px; box-shadow: 0 8px 16px rgba(0,0,0,0.1);">
+        </div>
+    </section>
+
+    <section class="py-4 text-center">
+        <div class="container">
+            <h2 class="section-title">Happy Stories from Our Community</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <img src="https://via.placeholder.com/80x80/FF69B4/fff?text=User1" alt="User 1">
+                    <p>"PurrfectPaws transformed our dog's life! The grooming and care are exceptional."</p>
+                    <div class="author">- Jane D., Karachi</div>
+                </div>
+                <div class="testimonial-card">
+                    <img src="https://via.placeholder.com/80x80/FF69B4/fff?text=User2" alt="User 2">
+                    <p>"The best pet products and friendly staff. Highly recommend for all pet owners."</p>
+                    <div class="author">- Ali S., Lahore</div>
+                </div>
+                <div class="testimonial-card">
+                    <img src="https://via.placeholder.com/80x80/FF69B4/fff?text=User3" alt="User 3">
+                    <p>"My cat loves their toys and the vet consultations are always thorough and caring."</p>
+                    <div class="author">- Fatima K., Islamabad</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-4 text-center">
+        <div class="container">
+            <h2 class="section-title">Latest from Our Blog</h2>
+            <div class="blog-grid">
+                <div class="blog-post">
+                    <img src="https://via.placeholder.com/400x220/FF69B4/fff?text=Blog+Post+1" alt="Blog Post 1">
+                    <div class="blog-content">
+                        <h4>5 Tips for a Healthy Pet Diet</h4>
+                        <p>Learn how to keep your pet nourished and energetic with these simple tips...</p>
+                        <a href="#">Read More</a>
+                    </div>
+                </div>
+                <div class="blog-post">
+                    <img src="https://via.placeholder.com/400x220/FF69B4/fff?text=Blog+Post+2" alt="Blog Post 2">
+                    <div class="blog-content">
+                        <h4>Understanding Your Cat's Behavior</h4>
+                        <p>Decipher common feline behaviors and build a stronger bond with your cat...</p>
+                        <a href="#">Read More</a>
+                    </div>
+                </div>
+                <div class="blog-post">
+                    <img src="https://via.placeholder.com/400x220/FF69B4/fff?text=Blog+Post+3" alt="Blog Post 3">
+                    <div class="blog-content">
+                        <h4>Training Your New Puppy: A Beginner's Guide</h4>
+                        <p>Essential steps for successful puppy training, from housebreaking to basic commands...</p>
+                        <a href="#">Read More</a>
+                    </div>
+                </div>
+            </div>
+            <a href="#" class="btn">View All Articles</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-column">
+                <h4>About PurrfectPaws</h4>
+                <p>We are dedicated to providing the best pet care services and products to ensure your furry friends lead happy and healthy lives.</p>
+                <div class="social-icons">
+                    <a href="#">FB</a>
+                    <a href="#">TW</a>
+                    <a href="#">IG</a>
+                </div>
+            </div>
+            <div class="footer-column">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Shop</a></li>
+                    <li><a href="#">Our Team</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact Us</h4>
+                <p>123 Pet Lane, Shah Faisal Town, Karachi, Pakistan</p>
+                <p>Email: info@purrfectpaws.com</p>
+                <p>Phone: +92 21 1234567</p>
+            </div>
+            <div class="footer-column">
+                <h4>Newsletter</h4>
+                <p>Subscribe to our newsletter for the latest updates and offers.</p>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Your Email">
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2025 PurrfectPaws. All rights reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.querySelector('.newsletter-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            if (email) {
+                alert(`Thank you for subscribing, ${email}!`);
+                this.reset();
+            } else {
+                alert("Please enter a valid email address.");
+            }
+        });
+    </script>
+
+</body>
+</html>

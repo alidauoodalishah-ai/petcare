@@ -1,0 +1,123 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  background: #f4f6f9;
+  color: #333;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===== Sidebar ===== */
+.sidebar {
+  width: 240px;
+  background: linear-gradient(180deg, tomato, #c0392b);
+  color: white;
+  height: 100vh;
+  padding: 25px 20px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-shadow: 3px 0 12px rgba(0,0,0,0.15);
+  transition: all 0.3s ease;
+  border-radius: 0 18px 18px 0;
+  z-index: 1000;
+}
+.sidebar h2 {
+  margin-bottom: 40px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+.sidebar a {
+  display: block;
+  color: white;
+  padding: 14px 15px;
+  text-decoration: none;
+  margin: 12px 0;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 500;
+  transition: background 0.3s, transform 0.2s;
+}
+.sidebar a:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(8px);
+}
+
+/* ===== Hamburger Button ===== */
+.hamburger {
+  display: none;
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  font-size: 26px;
+  background: tomato;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  z-index: 1100;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  transition: background 0.3s;
+}
+.hamburger:hover {
+  background: #e14a34;
+}
+
+/* ===== Overlay ===== */
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 900;
+}
+
+/* ===== Main Content ===== */
+.main-content {
+  margin-left: 260px;
+  padding: 40px;
+  flex: 1;
+  transition: all 0.3s ease;
+}
+.main-content h1 {
+  margin-bottom: 30px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #2c3e50;
+  border-left: 6px solid tomato;
+  padding-left: 15px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .sidebar {
+    left: -260px;
+    border-radius: 0;
+  }
+  .sidebar.active {
+    left: 0;
+  }
+  .hamburger {
+    display: block;
+  }
+  .overlay.active {
+    display: block;
+  }
+  .main-content {
+    margin-left: 0;
+    padding: 25px;
+  }
+}
+@media (max-width: 480px) {
+  .main-content h1 {
+    font-size: 22px;
+  }
+}

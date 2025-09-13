@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Owner Dashboard - Tomato Theme</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background-color: #fff5f3;
+      color: #333;
+    }
+
+    header {
+      background-color: #FF6347; /* Tomato */
+      color: white;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+      padding: 2rem;
+    }
+
+    .card {
+      background-color: #fff;
+      border-left: 8px solid #FF6347;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      padding: 1.5rem;
+      flex: 1 1 250px;
+      max-width: 300px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card p {
+      margin: 0;
+      color: #999;
+      font-size: 1rem;
+    }
+
+    .card h2 {
+      margin: 0.5rem 0;
+      font-size: 2rem;
+      color: #FF6347;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #ffe9e3;
+      color: #555;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1> Owner Dashboard</h1>
+  </header>
+
+  <div class="container">
+    <div class="card">
+      <p>Total Revenue</p>
+      <h2>$12,450</h2>
+    </div>
+
+    <div class="card">
+      <p>Total Orders</p>
+      <h2>325</h2>
+    </div>
+
+    <div class="card">
+      <p>Total Customers</p>
+      <h2>158</h2>
+    </div>
+
+    <div class="card">
+      <p>Notifications</p>
+      <h2>4</h2>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Tomato-Themed Owner Dashboard. All rights reserved.
+  </footer>
+
+</body>
+</html>
